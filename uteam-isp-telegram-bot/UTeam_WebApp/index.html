@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЮТім (UTeam) — Інтернет-провайдер та портал абонентських заявок</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Верхня навігаційна панель -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#home" class="brand" data-view="home">
+        <span class="brand__logo">U</span>
+        <div class="brand__text">
+          <span class="brand__title">ЮТім <small>UTeam ISP</small></span>
+          <span class="brand__subtitle">Оптоволоконний інтернет GPON • Івано-Франківськ</span>
+        </div>
+      </a>
+
+      <button type="button" class="burger" id="burgerBtn" aria-label="Відкрити меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="mainNav">
+        <button type="button" class="nav__link active" data-view="home">Головна та тарифи</button>
+        <button type="button" class="nav__link" data-view="request">Подати заявку</button>
+        <button type="button" class="nav__link" data-view="diagnostics">Покриття та діагностика</button>
+        <button type="button" class="nav__link" data-view="cabinet">Кабінет / CRM</button>
+      </nav>
+
+      <div class="topbar__actions">
+        <button type="button" class="btn btn--ghost btn--sm" id="themeToggle" title="Змінити тему">🌓 Тема</button>
+        <button type="button" class="btn btn--primary btn--sm" id="authHeaderBtn">Увійти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== ЕКРАН 1: ГОЛОВНА ТА ТАРИФИ ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero__content">
+          <span class="badge badge--blue">Технологія GPON • Енергонезалежний інтернет до 1 Гбіт/с</span>
+          <h1>Надійний оптоволоконний інтернет для дому та бізнесу в Івано-Франківську</h1>
+          <p>
+            Підключення квартир, приватного сектору (FTTH) та юридичних осіб (B2B) з розгортанням
+            корпоративних Wi-Fi мереж, виділеними статичними IP-адресами та цілодобовою підтримкою NOC 24/7.
+          </p>
+          <div class="hero__cta">
+            <button type="button" class="btn btn--primary" data-view="request">Підключити інтернет</button>
+            <button type="button" class="btn btn--outline" data-view="diagnostics">Перевірити адресу та GPON</button>
+          </div>
+          <div class="hero__stats">
+            <div class="stat-item">
+              <strong>99.94%</strong>
+              <span>Аптайм магістралі</span>
+            </div>
+            <div class="stat-item">
+              <strong>до 72 год</strong>
+              <span>Енергонезалежність OLT</span>
+            </div>
+            <div class="stat-item">
+              <strong>1000 Мбіт/с</strong>
+              <span>Гігабітний порт ONU</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__card">
+          <h3>Швидкий розрахунок підключення</h3>
+          <form id="quickCalcForm" class="form-stack">
+            <div class="form-group">
+              <label for="calcClientType">Категорія клієнта</label>
+              <select id="calcClientType">
+                <option value="b2c_flat">Квартира (багатоквартирний будинок)</option>
+                <option value="b2c_private">Приватний сектор (FTTH GPON)</option>
+                <option value="b2b_office">Юридична особа / Офіс (B2B)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="calcSpeed">Тарифний пакет</label>
+              <select id="calcSpeed">
+                <option value="100">100 Мбіт/с — Базовий (220 грн/міс)</option>
+                <option value="300" selected>300 Мбіт/с — Оптимальний (290 грн/міс)</option>
+                <option value="1000">1000 Мбіт/с — Гігабіт GPON (390 грн/міс)</option>
+                <option value="b2b_500">500 Мбіт/с — Бізнес B2B + SLA (750 грн/міс)</option>
+              </select>
+            </div>
+            <div class="form-group checkbox-row">
+              <input type="checkbox" id="calcRouter" checked />
+              <label for="calcRouter">Додати Wi-Fi 6 роутер з налаштуванням (+1250 грн)</label>
+            </div>
+            <div class="form-group checkbox-row">
+              <input type="checkbox" id="calcStaticIp" />
+              <label for="calcStaticIp">Виділена статична IPv4-адреса (+60 грн/міс)</label>
+            </div>
+            <div class="calc-result" id="calcResultBox">
+              <div>Щомісячна абонплата: <strong id="calcMonthly">290 грн/міс</strong></div>
+              <div>Вартість підключення та обладнання: <strong id="calcOnce">1250 грн</strong></div>
+            </div>
+            <button type="button" class="btn btn--primary btn--full" id="applyCalcBtn">
+              Оформити заявку з цими параметрами
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Фільтр тарифів -->
+      <div class="section-header">
+        <div>
+          <h2>Тарифні плани провайдера «ЮТім»</h2>
+          <p class="muted">Оберіть оптимальний тариф для квартири, приватного будинку чи юридичної особи</p>
+        </div>
+        <div class="filter-pills" id="tariffFilter">
+          <button type="button" class="pill active" data-filter="all">Усі тарифи</button>
+          <button type="button" class="pill" data-filter="b2c">Для дому (B2C)</button>
+          <button type="button" class="pill" data-filter="b2b">Для бізнесу (B2B)</button>
+        </div>
+      </div>
+
+      <div class="grid-cards" id="tariffsGrid"></div>
+    </section>
+
+    <!-- ==================== ЕКРАН 2: ПОДАТИ ЗАЯВКУ ==================== -->
+    <section id="view-request" class="view">
+      <div class="section-header">
+        <div>
+          <h2>Оформлення заявки на підключення або сервісний виїзд</h2>
+          <p class="muted">Заявка автоматично реєструється у системі обліку монтажних бригад «ЮТім»</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <form id="orderForm" class="card form-grid" novalidate>
+          <div class="form-group">
+            <label for="reqType">Тип звернення *</label>
+            <select id="reqType" required>
+              <option value="Підключення GPON (Приватний сектор)">Підключення GPON (Приватний сектор)</option>
+              <option value="Підключення квартири (FTTB / GPON)">Підключення квартири (FTTB / GPON)</option>
+              <option value="Підключення юридичної особи (B2B + Wi-Fi)">Підключення юридичної особи (B2B + Wi-Fi)</option>
+              <option value="Налаштування Wi-Fi мережі">Налаштування Wi-Fi мережі / роутера</option>
+              <option value="Сервісний виїзд (ремонт лінії)">Сервісний виїзд (усунення несправності)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reqClientCategory">Статус клієнта *</label>
+            <select id="reqClientCategory" required>
+              <option value="Фізична особа">Фізична особа</option>
+              <option value="Юридична особа / ФОП">Юридична особа / ФОП</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reqName">ПІБ або назва організації *</label>
+            <input type="text" id="reqName" placeholder="Наприклад: Ковальчук Андрій або ТОВ «Прикарпаття-Офіс»" required />
+          </div>
+
+          <div class="form-group">
+            <label for="reqPhone">Контактний телефон *</label>
+            <input type="tel" id="reqPhone" placeholder="+380 (67) 123-45-67" required />
+          </div>
+
+          <div class="form-group">
+            <label for="reqDistrict">Район / населений пункт *</label>
+            <select id="reqDistrict" required>
+              <option value="Центр (вул. Незалежності / Галицька)">Центр (вул. Незалежності / Галицька)</option>
+              <option value="Пасічна">Мікрорайон Пасічна</option>
+              <option value="БАМ (вул. Мазепи / Довженка)">БАМ (вул. Мазепи / Довженка)</option>
+              <option value="Каскад (вул. Івасюка / Симоненка)">Каскад (вул. Івасюка / Симоненка)</option>
+              <option value="Приватний сектор (Крихівці / Вовчинець / Угорники)">Приватний сектор (Крихівці / Вовчинець / Угорники)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reqAddress">Вулиця, номер будинку, квартира / офіс *</label>
+            <input type="text" id="reqAddress" placeholder="вул. Чорновола, буд. 42, оф. 12" required />
+          </div>
+
+          <div class="form-group">
+            <label for="reqTariff">Обраний тарифний план</label>
+            <select id="reqTariff">
+              <option value="Базовий 100 Мбіт/с (220 грн/міс)">Базовий 100 Мбіт/с (220 грн/міс)</option>
+              <option value="Оптимальний 300 Мбіт/с (290 грн/міс)" selected>Оптимальний 300 Мбіт/с (290 грн/міс)</option>
+              <option value="Гігабіт GPON 1000 Мбіт/с (390 грн/міс)">Гігабіт GPON 1000 Мбіт/с (390 грн/міс)</option>
+              <option value="Бізнес B2B 500 Мбіт/с + Static IP (750 грн/міс)">Бізнес B2B 500 Мбіт/с + Static IP (750 грн/міс)</option>
+              <option value="Корпоративний B2B 1 Гбіт/с + VLAN Wi-Fi (1200 грн/міс)">Корпоративний B2B 1 Гбіт/с + VLAN Wi-Fi (1200 грн/міс)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reqDate">Бажана дата виїзду бригади *</label>
+            <input type="date" id="reqDate" required />
+          </div>
+
+          <div class="form-group full-span">
+            <label for="reqComment">Додаткові технічні побажання (роутер, кабель-канал, кількість точок доступу)</label>
+            <textarea id="reqComment" rows="3" placeholder="Вкажіть довжину кабелю по приміщенню, потребу у Wi-Fi роутері чи налаштуванні відеоспостереження..."></textarea>
+          </div>
+
+          <div class="form-actions full-span">
+            <button type="submit" class="btn btn--primary">Зареєструвати наряд на підключення</button>
+            <button type="reset" class="btn btn--ghost">Очистити форму</button>
+          </div>
+        </form>
+
+        <aside class="card info-aside">
+          <h3>Пам’ятка перед підключенням</h3>
+          <ul class="checklist">
+            <li>Підключення GPON виконується одномодовим оптичним кабелем FTTH із встановленням абонентського терміналу ONU.</li>
+            <li>Для юридичних осіб (B2B) здійснюється попереднє радіообстеження приміщення та сегментація корпоративного й гостьового Wi-Fi (VLAN).</li>
+            <li>Час виконання стандартного монтажу становить від 45 до 90 хвилин.</li>
+            <li>Після реєстрації заявки ви можете відстежити її статус у розділі <strong>«Кабінет / CRM»</strong>.</li>
+          </ul>
+          <div class="alert-box" id="lastOrderPreview">
+            <strong>Статус системи:</strong> Черга монтажних бригад активна. Середній час виїзду — 1–2 робочі дні.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== ЕКРАН 3: ПОКРИТТЯ ТА ДІАГНОСТИКА ==================== -->
+    <section id="view-diagnostics" class="view">
+      <div class="section-header">
+        <div>
+          <h2>Перевірка технічної можливості підключення та діагностика GPON</h2>
+          <p class="muted">Інструмент інженера та абонента для перевірки покриття і параметрів оптичної лінії</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>1. Перевірка покриття мережі «ЮТім»</h3>
+          <p class="muted">Введіть назву вулиці в м. Івано-Франківськ або приміській зоні для перевірки доступної технології:</p>
+          <div class="search-row">
+            <input type="text" id="streetSearchInput" placeholder="Наприклад: Незалежності, Пасічна, Крихівці, Мазепи..." />
+            <button type="button" class="btn btn--primary" id="checkCoverageBtn">Перевірити</button>
+          </div>
+          <div id="coverageResult" class="coverage-box">
+            Введіть вулицю вище, щоб дізнатися доступну технологію (GPON / FTTB) та найближчий вузол агрегації OLT.
+          </div>
+
+          <h4 class="mt-20">Стан магістральних вузлів мережі (Live моніторинг)</h4>
+          <div class="nodes-list" id="nodesStatusList"></div>
+        </div>
+
+        <div class="card">
+          <h3>2. Калькулятор загасання оптичного сигналу (GPON OPM)</h3>
+          <p class="muted">Оцінка рівня сигналу Rx Optical Power на абонентському терміналі ONU:</p>
+          <div class="form-stack">
+            <div class="form-group">
+              <label for="opmInput">Виміряний рівень сигналу на вході ONU (дБм)</label>
+              <input type="number" id="opmInput" step="0.1" value="-18.4" min="-40" max="5" />
+            </div>
+            <button type="button" class="btn btn--outline" id="analyzeOpmBtn">Оцінити якість лінії</button>
+            <div id="opmResult" class="opm-box opm-ok">
+              <strong>Показник: -18.4 дБм — НОРМА (Оптимальний рівень)</strong><br />
+              Сигнал знаходиться в рекомендованому діапазоні (-14 … -22 дБм). Стабільна робота гігабітного каналу GPON гарантована.
+            </div>
+          </div>
+
+          <h4 class="mt-20">Довідник нормативів GPON (ITU-T G.984)</h4>
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Діапазон Rx (дБм)</th>
+                <th>Стан лінії</th>
+                <th>Рекомендація інженера</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>-8.0 … -22.0 дБм</td>
+                <td><span class="badge badge--green">Оптимально</span></td>
+                <td>Штатна експлуатація, втручання не потрібне</td>
+              </tr>
+              <tr>
+                <td>-22.1 … -25.5 дБм</td>
+                <td><span class="badge badge--yellow">Допустимо</span></td>
+                <td>Перевірити чистоту конектора SC/UPC та радіус вигину</td>
+              </tr>
+              <tr>
+                <td>нижче -26.0 дБм</td>
+                <td><span class="badge badge--red">Критично</span></td>
+                <td>Можливі втрати пакетів; потрібна перевірка муфти/зварювання</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ЕКРАН 4: КАБІНЕТ / CRM ОБЛІКУ ЗАЯВОК ==================== -->
+    <section id="view-cabinet" class="view">
+      <div class="section-header">
+        <div>
+          <h2>Облік абонентських заявок та нарядів монтажних бригад (CRM)</h2>
+          <p class="muted" id="roleDescription">
+            Режим перегляду: Гість. Увійдіть як «Інженер ЮТім» для зміни статусів заявок, додавання нотаток та експорту звітів.
+          </p>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn--outline btn--sm" id="exportJsonBtn">⬇ Експорт JSON</button>
+          <button type="button" class="btn btn--outline btn--sm" id="exportCsvBtn">⬇ Експорт CSV</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="resetDemoBtn" title="Відновити початкові тестові заявки">↺ Скинути демо-дані</button>
+        </div>
+      </div>
+
+      <!-- Картки аналітики -->
+      <div class="kpi-grid" id="crmKpiGrid"></div>
+
+      <!-- Панель пошуку та фільтрації -->
+      <div class="card filter-bar">
+        <input type="text" id="crmSearchInput" placeholder="Пошук за № наряду, ПІБ/компанією, адресою або телефоном..." />
+        <select id="crmStatusFilter">
+          <option value="all">Усі статуси</option>
+          <option value="Нова">Нова</option>
+          <option value="В роботі">В роботі</option>
+          <option value="Виконано">Виконано</option>
+        </select>
+        <select id="crmCategoryFilter">
+          <option value="all">Усі категорії клієнтів</option>
+          <option value="Фізична особа">Фізичні особи (B2C)</option>
+          <option value="Юридична особа / ФОП">Юридичні особи (B2B)</option>
+        </select>
+      </div>
+
+      <!-- Таблиця нарядів -->
+      <div class="card table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>№ Наряду</th>
+              <th>Дата</th>
+              <th>Клієнт / Організація</th>
+              <th>Тип робіт та тариф</th>
+              <th>Адреса об’єкта</th>
+              <th>Статус</th>
+              <th>Дії інженера</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Модальне вікно авторизації -->
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal__header">
+        <h3>Авторизація в системі «ЮТім»</h3>
+        <button type="button" class="modal__close" id="closeAuthModal">&times;</button>
+      </div>
+      <form id="authForm" class="form-stack">
+        <div class="form-group">
+          <label for="authRole">Оберіть роль доступу</label>
+          <select id="authRole">
+            <option value="engineer">Інженер монтажної бригади / Адміністратор CRM</option>
+            <option value="subscriber">Абонент (перегляд власних заявок)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="authLogin">Логін співробітника або № договору</label>
+          <input type="text" id="authLogin" value="engineer_uteam" required />
+        </div>
+        <div class="form-group">
+          <label for="authPass">Пароль</label>
+          <input type="password" id="authPass" value="uteam2026" required />
+        </div>
+        <p class="muted small-note">Демо-доступ: логін <code>engineer_uteam</code>, пароль <code>uteam2026</code> (або будь-які дані для тестування).</p>
+        <button type="submit" class="btn btn--primary btn--full">Увійти в систему</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Сповіщення (Toast) -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong>Інтернет-провайдер «ЮТім» (UTeam)</strong> — м. Івано-Франківськ • Цілодобова підтримка: +380 (67) 000-00-00
+      </div>
+      <div class="muted">
+        Розроблено в рамках виробничої практики • Спеціальність 121 «Інженерія програмного забезпечення» (2026)
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
